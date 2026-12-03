@@ -6,6 +6,6 @@ export const logger = (req: Request, res: Response, next: NextFunction): void =>
   let timestamp = new Date().toISOString()
   console.log(req.method , req.url , timestamp)
   // TODO: call next()
-  next()
-  throw new Error("Not implemented");
+  next();
+  //throw new Error("Not implemented");
 };

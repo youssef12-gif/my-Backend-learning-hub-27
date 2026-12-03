@@ -8,11 +8,20 @@ export interface TokenPayload {
 
 export const generateToken = (payload: TokenPayload): string => {
   // TODO: jwt.sign with process.env.JWT_SECRET, expiresIn "1h"
-  throw new Error("Not implemented");
+  const token:string = jsonwebtoken.sign(payload , process.env.JWT_SECRET as string , {expiresIn: '1h'})
+  // throw new Error("Not implemented");
+  if(!token){
+    throw new Error("Problem in signing token");
+  }
+  return token;
 };
 
 export const verifyToken = (token: string): TokenPayload => {
   // TODO: jwt.verify with process.env.JWT_SECRET
+  const requiredToken:TokenPayload = jsonwebtoken.verify(token , process.env.JWT_SECRET as string) as TokenPayload
   // TODO: throw if invalid/expired
-  throw new Error("Not implemented");
+  if(!requiredToken){
+    throw new Error("Invalid/expired token");
+  }
+  return requiredToken
 };
