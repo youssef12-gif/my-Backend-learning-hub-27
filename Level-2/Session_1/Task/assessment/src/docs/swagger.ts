@@ -10,6 +10,18 @@ const options = {
     },
     servers: [{ url: "http://localhost:3000" }],
     // TODO: add components.securitySchemes.bearerAuth (type http, scheme bearer, bearerFormat JWT)
+    components:{
+      securitySchemes:{
+        bearerAuth:{
+          type:'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT'
+        }
+      }
+    },
+    security:{
+      bearerAuth:[]
+    }
   },
   apis: ["./src/routes/*.ts"],
 };

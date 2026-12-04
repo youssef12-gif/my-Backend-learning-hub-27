@@ -9,7 +9,7 @@ const startServer = async (): Promise<void> => {
   connectDB()
   // TODO: app.listen(PORT, ...) and log the URL
   app.listen(PORT , () => {
-    console.log(`listening to: ${PORT}`)
+    console.log(`running on: http://localhost:${PORT}:api-docs`)
   })
 };
 
